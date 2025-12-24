@@ -9,17 +9,43 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UnitController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\PurchaseItemController;
+use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\CartController;
+
+
+Route::get('/', [ProductController::class, 'welcome'])->name('welcome');
+
+// // Cart routes
+// Route::get('/cart', [CartController::class, 'index'])->name('cart');
+// Route::get('/add-to-cart/{id}', [CartController::class, 'addToCart'])->name('add.to.cart');
+// Route::get('/remove-cart/{id}', [CartController::class, 'remove'])->name('remove.cart');
+// Route::get('/clear-cart', [CartController::class, 'clear'])->name('clear.cart');
+
+// Route::get('/invoice', [CartController::class, 'invoice'])->name('invoice.cart');
+// Route::post('/invoice/store', [CartController::class, 'storeInvoice'])->name('invoice.store');
+// // route/web.php
+// // Route::get('/invoice/{id}', [CartController::class, 'invoice'])->name('invoice.show');
+
+// Route::get('/sales/{id}', [CartController::class, 'show'])->name('sales.show');
 
 
 
-Route::get('/', function () {
+
+
+Route::get('/welcome', function () {
     return view('welcome');
-});
+})->middleware(['auth', 'verified'])->name('welcome.page');
+
+// Route::get('/dashboard', function () {
+//     return view('dashboard');
+// })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
+});
 Route::get('/dashBoard', function () {
     return view('pages.dashBoard');
 });
@@ -52,7 +78,7 @@ Route::get('/products/create', [ProductController::class, 'create'])->name('prod
 Route::post('/products', [ProductController::class, 'store'])->name('products.store');
 Route::get('/products/show/{id}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/products/edit/{id}', [ProductController::class, 'edit'])->name('products.edit');
-Route::patch('/products/update/{id}', [ProductController::class, 'update'])->name('products.update');
+Route::put('/products/update/{id}', [ProductController::class, 'update'])->name('products.update');
 Route::delete('/products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
 
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
@@ -71,5 +97,41 @@ Route::get('/units/show/{id}', [UnitController::class, 'show'])->name('units.sho
 Route::get('/units/edit/{id}', [UnitController::class, 'edit'])->name('units.edit');
 Route::patch('/units/update/{id}', [UnitController::class, 'update'])->name('units.update');
 Route::delete('/units/{id}', [UnitController::class, 'destroy'])->name('units.destroy');
+
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
+Route::get('/gallery/create', [GalleryController::class, 'create'])->name('gallery.create');
+Route::post('/gallery/store', [GalleryController::class, 'store'])->name('gallery.store');
+
+Route::get('/purchases', [PurchaseController::class, 'index'])->name('purchases.index');
+Route::get('/purchases/create', [PurchaseController::class, 'create'])->name('purchases.create');
+Route::get('/purchases/items', [PurchaseItemController::class, 'index'])->name('purchases.items');
+
+Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
+Route::get('/invoices/list', [InvoiceController::class, 'list'])->name('invoices.list');
+Route::get('/invoices/report', [InvoiceController::class, 'report'])->name('invoices.report');
+Route::get('/invoices/create', [InvoiceController::class, 'create'])->name('invoices.create');
+Route::post('/invoices/store', [InvoiceController::class, 'store'])->name('invoices.store');
+Route::post('/cart/increment/{id}', [InvoiceController::class, 'increment'])->name('cart.increment');
+Route::post('/cart/decrement/{id}', [InvoiceController::class, 'decrement'])->name('cart.decrement');
+Route::get('/invoices/show/{id}', [InvoiceController::class, 'show'])->name('invoices.show');
+
+
+
+
+// Cart routes
+Route::get('/cart', [CartController::class, 'index'])->name('cart');
+Route::get('/add-to-cart/{id}', [CartController::class, 'addToCart'])->name('add.to.cart');
+Route::get('/remove-cart/{id}', [CartController::class, 'remove'])->name('remove.cart');
+Route::get('/clear-cart', [CartController::class, 'clear'])->name('clear.cart');
+
+Route::get('/invoice', [CartController::class, 'invoice'])->name('invoice.cart');
+Route::post('/invoice/store', [CartController::class, 'storeInvoice'])->name('invoice.store');
+// route/web.php
+// Route::get('/invoice/{id}', [CartController::class, 'invoice'])->name('invoice.show');
+
+Route::get('/sales/{id}', [CartController::class, 'show'])->name('sales.show');
+
+
+
 
 require __DIR__.'/auth.php';

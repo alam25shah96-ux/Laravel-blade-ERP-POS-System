@@ -7,13 +7,14 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow-lg border-0 rounded-4">
-                <div class="card-header bg-warning text-white text-center py-3 rounded-top-4">
+                <div class="card-header bg-info text-dark text-center py-3 rounded-top-4">
                     <h4 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Product</h4>
                 </div>
 
                 <div class="card-body">
                     <form action="{{ route('products.update', $product->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
+                        
                         @method('PUT')
 
                         

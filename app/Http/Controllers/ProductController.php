@@ -11,12 +11,25 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
+
+
+
+    public function welcome()
+{
+    
+    $products = Product::latest()->get();
+
+    return view('welcome', compact('products'));
+}
+
+
     
    public function index()
 {
     
     $paginateData = DB::table('products')
         ->select('id', 'image', 'category_id', 'unit_id', 'name', 'status')
+        ->orderBy('id', 'desc')
         ->paginate(4);
 
     
@@ -116,7 +129,7 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
 
         $request->validate([
-            'image' => ['nullable', 'image', 'mimes:jpg,png,jpeg', 'max:3500', 'dimensions:ratio=1/1'],
+            'image' => ['nullable', 'image', 'mimes:jpg,png,jpeg'],
             'category_id' => 'required|integer',
             'unit_id' => 'required|integer',
             'name' => 'required|string|max:100',
@@ -125,7 +138,8 @@ class ProductController extends Controller
             'sale_price' => 'required|numeric',
             'stock_qty' => 'required|numeric',
             'alert_qty' => 'nullable|numeric',
-            'status' => 'required|boolean',
+            'status' => 'required|in:0,1',
+
         ]);
 
         $data = $request->only([
@@ -149,7 +163,7 @@ class ProductController extends Controller
 
 
     
-    public function destroy(Products $product)
+    public function destroy(Product $product)
     {
         $product->delete();
         return redirect()->route('products.index')->with('success', 'Product deleted successfully.');

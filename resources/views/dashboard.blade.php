@@ -34,7 +34,7 @@
                     <li class="nav-item"><a class="nav-link fw-semibold" href="/">Home</a></li>
                     <li class="nav-item"><a class="nav-link fw-semibold" href="{{ route('users.index') }}">About</a>
                     </li>
-                    <li class="nav-item"><a class="nav-link fw-semibold" href="">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="{{ route('gallery.index') }}">Profile Images</a></li>
 
                     @auth
 
@@ -78,15 +78,23 @@
                 <li class="mb-2"><a href="{{ route('units.index') }}" class="side-link"><i
                             class="bi bi-box-seam me-2"></i>Units</a>
                 </li>
-                <li class="mb-2"><a href="#" class="side-link"><i
+                <li class="mb-2"><a href="{{ route('purchases.index') }}" class="side-link"><i
                             class="bi bi-basket-fill me-2"></i>Purchases</a></li>
+
+                <li class="mb-2"><a href="{{ route('purchases.items') }}" class="side-link"><i
+                            class="bi bi-basket-fill me-2"></i>Purchase-Item</a></li>
+
                 <li class="mb-2"><a href="#" class="side-link"><i
                             class="bi bi-receipt-cutoff me-2"></i>Sales</a></li>
+
                 <li class="mb-2"><a href="#" class="side-link"><i class="bi bi-people me-2"></i>Customers</a>
                 </li>
                 <li class="mb-2"><a href="#" class="side-link"><i class="bi bi-truck me-2"></i>Suppliers</a>
                 </li>
-                <li class="mb-2"><a href="#" class="side-link"><i class="bi bi-receipt me-2"></i>Invoice</a>
+                <li class="mb-2"><a href="{{ route('invoices.report') }}" class="side-link"><i class="bi bi-receipt me-2"></i>purchase Invoices</a>
+    
+                </li>
+                <li class="mb-2"><a href="{{ route('gallery.create') }}" class="side-link"><i class="bi bi-image me-2"></i>Gallery</a>
                 </li>
             </ul>
         </div>
